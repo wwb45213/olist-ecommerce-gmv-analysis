@@ -110,8 +110,47 @@ python src/06_visualize.py
 
 ---
 
-## 数据来源
+## 数据来源与获取
 
-- 数据集：Brazilian E-Commerce Public Dataset by Olist（Kaggle）
-- 许可：CC BY-NC-SA 4.0，仅用于学习与作品集展示
-- 原始数据未随仓库分发，请从 Kaggle 或镜像自行获取
+原始数据不随仓库分发（体积约 126 MB，且版权归原平台），需自行下载：
+
+**数据集**：[Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)（Kaggle）
+**许可**：CC BY-NC-SA 4.0，仅用于学习与作品集展示
+
+下载后解压，把以下 9 个文件放入 `data/raw/`：
+
+```text
+olist_orders_dataset.csv                 17,654,914 字节
+olist_order_items_dataset.csv            15,438,671 字节
+olist_order_payments_dataset.csv          5,777,138 字节
+olist_order_reviews_dataset.csv          14,451,670 字节
+olist_products_dataset.csv                2,379,446 字节
+olist_customers_dataset.csv               9,033,957 字节
+olist_sellers_dataset.csv                   174,703 字节
+product_category_name_translation.csv         2,613 字节
+olist_geolocation_dataset.csv            61,273,883 字节
+```
+
+> 文件大小可用于校验下载完整性；`olist_geolocation_dataset.csv` 在本期分析中未使用，但 `01_profile.py` 会一并体检。
+
+数据齐备后，按「环境与复现」一节依次执行脚本即可完整复现全部结论与图表。
+
+---
+
+## 项目结构速览
+
+| 目录 | 内容 |
+| --- | --- |
+| `src/` | 6 个 Python 脚本，按 01→06 顺序执行，构成完整数据流水线 |
+| `sql/` | 10 个 SQL 分析脚本，每个只回答一个业务问题 |
+| `figures/` | 8 张分析图表（脚本自动生成） |
+| `reports/` | 分析报告、数据字典、清洗日志、指标汇总、求职包 |
+
+---
+
+## 免责与说明
+
+- 本项目结论基于 2017-01 ~ 2018-08 的历史快照，不能外推到平台当前状况。
+- 全部分析结果为**相关关系**，未做因果识别（详见报告第六节）。
+- 代码采用 MIT 许可；数据集遵循 CC BY-NC-SA 4.0，商业使用请自行确认授权。
+
