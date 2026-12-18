@@ -1,8 +1,39 @@
 # 巴西电商 Olist 销售额波动归因分析
 
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-3.0-150458?logo=pandas&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-SQLite_3.45-003B57?logo=sqlite&logoColor=white)
+![matplotlib](https://img.shields.io/badge/matplotlib-3.11-11557C)
+![License](https://img.shields.io/badge/License-MIT-green)
+
 用 2017-01 ~ 2018-08 的 9.6 万条有效订单，回答一个问题：**平台 GMV 的月度波动，是订单量在变还是客单价在变，又集中在哪些品类和地区？**
 
 面向**数据分析师**岗位的作品集项目，完整覆盖取数 → 清洗 → 分析 → 可视化 → 报告 → 复盘六阶段，全部代码可复现。
+
+---
+
+## 项目速览
+
+| 项 | 内容 |
+| --- | --- |
+| 分析目标 | 指标异动归因（GMV 波动拆解） |
+| 数据规模 | 9 张表 / 99,441 订单 / 112,650 明细 / 96,210 有效订单 |
+| 分析窗口 | 2017-01 ~ 2018-08（20 个完整月） |
+| 技术栈 | Python · pandas · SQL（SQLite）· matplotlib · seaborn |
+| 产出 | 10 个 SQL 脚本 · 6 个 Python 脚本 · 8 张图表 · 1 份完整报告 |
+
+### 这个项目体现的能力
+
+| 能力项 | 具体体现 | 对应岗位要求 |
+| --- | --- | --- |
+| **SQL** | 多表 JOIN、窗口函数（`LAG` / `ROW_NUMBER` / 累计求和）、CTE 拆解 | 数据分析师核心项 |
+| **指标体系建设** | 定义 GMV / AOV / 慢件率 / 超时率 / 复购率等 11 个指标口径 | 口径统一能力 |
+| **业务分析框架** | 量价拆解、帕累托分析、CR5 集中度、归因下钻 | 分析思维 |
+| **数据清洗** | 缺失 / 异常 / 类型统一 / 窗口截断，4 条规则全部记账 | 工程规范 |
+| **可视化表达** | 8 张图，标题即结论，双轴 / 帕累托 / 分箱对比 | 报告呈现 |
+| **结论落地** | 从「相关」到「可执行建议」，并主动标注局限 | 业务沟通 |
+
+> 数据处理的每一步都有日志与口径文档，可逐条追溯：[数据字典](reports/data_dictionary.md) ｜ [清洗日志](reports/cleaning_log.md)
 
 ---
 
@@ -19,11 +50,19 @@
 
 > 全部为**相关关系**结论，未做因果识别；详见 [分析报告](reports/analysis_report.md) 第六节。
 
-![月度GMV](figures/fig1_monthly_gmv.png)
-![环比拆解](figures/fig2_mom_decomposition.png)
-![品类帕累托](figures/fig3_category_pareto.png)
-![履约归因](figures/fig7_delivery_route.png)
-![慢件趋势](figures/fig8_delivery_trend.png)
+---
+
+## 图表预览
+
+| 大盘趋势 | 量价拆解 |
+| :---: | :---: |
+| ![月度GMV](figures/fig1_monthly_gmv.png) | ![环比拆解](figures/fig2_mom_decomposition.png) |
+| **品类帕累托** | **地区集中度** |
+| ![品类帕累托](figures/fig3_category_pareto.png) | ![州分布](figures/fig4_state_top10.png) |
+| **履约与评分** | **复购结构** |
+| ![配送评分](figures/fig5_delivery_score.png) | ![复购](figures/fig6_repeat_customers.png) |
+| **慢件归因** | **慢件趋势** |
+| ![履约归因](figures/fig7_delivery_route.png) | ![慢件趋势](figures/fig8_delivery_trend.png) |
 
 ---
 
@@ -39,7 +78,7 @@ dsh_data_work/
 │       ├── orders_clean.csv      # 订单主表
 │       ├── olist.db              # 供 SQL 分析使用的数据库
 │       └── sql_results/          # 每个 SQL 的输出结果
-├── sql/                          # 6 个分析脚本（含窗口函数）
+├── sql/                          # 10 个分析脚本（含窗口函数）
 │   ├── 01_monthly_overview.sql
 │   ├── 02_category_pareto.sql
 │   ├── 03_state_contribution.sql
@@ -57,7 +96,7 @@ dsh_data_work/
 │   ├── 04_run_sql.py             # 批量跑 SQL
 │   ├── 05_metrics.py             # 指标汇总
 │   └── 06_visualize.py           # 图表生成
-├── figures/                      # 6 张主图（150 dpi）
+├── figures/                      # 8 张图表（150 dpi）
 ├── reports/
 │   ├── data_profile.md           # 体检报告
 │   ├── data_dictionary.md        # 数据字典与指标口径
