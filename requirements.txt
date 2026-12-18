@@ -1,0 +1,8 @@
+# ------------------------------------------------------------------
+# 项目依赖（已验证环境：Python 3.11.9 / Windows 11）
+# 安装：python -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+# ------------------------------------------------------------------
+pandas==3.0.6
+numpy==2.4.6
+matplotlib==3.11.2
+seaborn==0.13.2
